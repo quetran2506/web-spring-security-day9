@@ -1,0 +1,11 @@
+<nav class="topbar" th:fragment="header">
+  <div class="nav-inner">
+    <a class="brand" th:href="@{/}"><span class="brand-mark">🐾</span> MewShop</a>
+    <div class="nav-links"><a th:href="@{/}">Trang chủ</a><a th:if="${currentUser != null}" th:href="@{/profile}">Tài khoản</a><a th:if="${isAdmin}" th:href="@{/admin}">Quản trị</a></div>
+    <div class="nav-account">
+      <span class="account-summary" th:if="${currentUser != null}"><img class="avatar" th:src="${currentUser.profile.images}" alt="Ảnh đại diện"><span th:text="${currentUser.profile.fullName}">Họ tên</span></span>
+      <a class="button small outline" th:unless="${currentUser != null}" th:href="@{/login}">Đăng nhập</a>
+      <form th:if="${currentUser != null}" th:action="@{/logout}" method="post"><input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"><button class="button small outline" type="submit">Đăng xuất</button></form>
+    </div>
+  </div>
+</nav>

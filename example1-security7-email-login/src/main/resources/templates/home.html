@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MewShop — Đồng hành cùng thú cưng</title><link rel="stylesheet" th:href="@{/css/app.css}">
+</head><body><header th:replace="~{fragments/header :: header}"></header>
+<main class="container">
+  <section class="hero shop-hero">
+    <div class="hero-copy">
+      <span class="eyebrow">MỌI ĐIỀU TỐT ĐẸP DÀNH CHO THÚ CƯNG</span>
+      <h1>Yêu thương bé<br><span>bằng điều tốt nhất.</span></h1>
+      <p>Tìm cảm hứng chăm sóc, vui chơi và đồng hành cùng người bạn nhỏ của bạn mỗi ngày.</p>
+      <div class="actions">
+        <a class="button primary" th:href="@{/demo/hello}">Khám phá MewShop</a>
+        <a class="button" th:if="${currentUser == null}" th:href="@{/login}">Đăng nhập</a>
+        <a class="button" th:if="${currentUser != null and currentUser.profile.roleName == 'ROLE_USER'}" th:href="@{/demo/user}">Tài khoản của tôi</a>
+        <a class="button" th:if="${isAdmin}" th:href="@{/demo/admin}">Khu vực quản trị</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="art-sun"></div><div class="art-paw">🐾</div><span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✧</span></div>
+  </section>
+
+  <section class="section-heading"><div><span class="eyebrow">MỘT NGÀY THẬT VUI</span><h2>Chăm sóc trọn vẹn</h2></div><p>Những điều nhỏ bé tạo nên ngày hạnh phúc của bé.</p></section>
+  <section class="feature-grid">
+    <article class="feature-card"><div class="feature-icon peach">♡</div><h3>Dinh dưỡng đủ đầy</h3><p>Lựa chọn phù hợp cho từng giai đoạn phát triển và khẩu vị riêng.</p></article>
+    <article class="feature-card"><div class="feature-icon blue">✿</div><h3>Vui chơi mỗi ngày</h3><p>Thêm những khoảnh khắc vận động, khám phá và gắn kết bên nhau.</p></article>
+    <article class="feature-card"><div class="feature-icon green">✚</div><h3>Khỏe mạnh dài lâu</h3><p>Quan tâm đến sức khỏe và tạo nên thói quen chăm sóc thật tốt.</p></article>
+  </section>
+
+  <section class="account-panel" th:if="${currentUser != null}">
+    <img class="profile-large" th:src="${currentUser.profile.imageUrl}" alt="Ảnh đại diện">
+    <div><span class="eyebrow">XIN CHÀO</span><h2 th:text="${currentUser.profile.fullName}">Người dùng</h2><p th:text="${currentUser.profile.email}">email</p></div>
+  </section>
+</main><footer th:replace="~{fragments/footer :: footer}"></footer></body></html>

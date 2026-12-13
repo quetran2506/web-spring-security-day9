@@ -1,0 +1,9 @@
+<nav class="topbar" xmlns:th="http://www.thymeleaf.org" th:fragment="header">
+  <div class="nav-inner"><a class="brand" th:href="@{/}"><span class="brand-mark">🐾</span> MewShop</a>
+    <div class="nav-links"><a th:href="@{/}">Trang chủ</a><a th:href="@{/products}">Sản phẩm</a><a th:if="${currentUser != null}" th:href="@{/dashboard}">Tổng quan</a><a th:if="${isAdmin}" th:href="@{/users}">Người dùng</a></div>
+    <div class="nav-account"><span class="account-summary" th:if="${currentUser != null}"><img class="avatar" th:src="${currentUser.imageUrl != null ? currentUser.imageUrl : '/images/user.svg'}" alt="Ảnh đại diện"><span th:text="${currentUser.fullName}">Thành viên</span></span>
+      <a class="button small outline" th:if="${currentUser == null}" th:href="@{/login}">Đăng nhập</a><a class="button primary small" th:if="${currentUser == null}" th:href="@{/register}">Đăng ký</a>
+      <form th:if="${currentUser != null}" th:action="@{/logout}" method="post"><button class="button small outline" type="submit">Đăng xuất</button></form>
+    </div>
+  </div>
+</nav>
